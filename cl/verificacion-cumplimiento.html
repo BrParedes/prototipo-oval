@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<!-- <html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl' }" x-init="darkMode && document.documentElement.classList.add('dark')"> -->
+    <html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl', activeFlag: localStorage.getItem('activeFlag') }" x-init="darkMode && document.documentElement.classList.add('dark')"></html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../img/logo_oval_cl_sin_texto.png">
+    <!-- <title>Future Academy - Education for Tomorrow</title> -->
+    <title>OVAL | Cumplimiento de obligaciones Laborales y Previsionales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        //primary: '#d5a539',
+                        //primary: '#002c6a', /* azul */
+                        primary: '#bc0100', /* rojo */
+                        dark: {
+                            800: '#121826',
+                            900: '#0B0E15',
+                        },
+                        secondary: '#002c6a'
+                    },
+                    fontFamily: {
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wavy-bg {
+            position: relative;
+        }
+
+        .wavy-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-bg::after {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .wavy-top {
+            position: relative;
+        }
+
+        .wavy-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-top::before {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dark .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide {
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .bg-blur {
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom scrollbar for dark mode */
+        .dark ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1a2438;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="font-body bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 transition-colors duration-300" @scroll.window="handleScroll()">
+    <!-- Header with Slider -->
+    <header id="inicio" class="relative">
+        <!-- Sticky Navigation -->
+        <nav x-data="{ mobileMenuOpen: false }" class="fixed top-0 left-0 w-full sticky-nav bg-white/90 dark:bg-dark-900 bg-blur" :class="{ 'nav-scrolled': windowScroll > 50 }">
+            <div class="container mx-auto px-6 py-4">
+
+                <div class="flex items-center justify-end" >
+                    <button @click="darkMode = !darkMode; $nextTick(() => { localStorage.setItem('dark', darkMode); document.documentElement.classList.toggle('dark', darkMode) })" class="pl-2 pb-2 pr-2  rounded-full focus:outline-none">
+                        <i x-show="!darkMode" class="fas fa-moon text-gray-700"></i>
+                        <i x-show="darkMode" class="fas fa-sun text-yellow-300"></i>
+                    </button>
+                    
+                    <button @click="activeFlag = 'cl'; localStorage.setItem('activeFlag', 'cl')"  :class="activeFlag === 'cl' ? '' : ''" >
+                        <img :src="activeFlag === 'cl' ? '../img/chile.png' : '../img/chile_gris.png'" alt="chile_flag" :class="activeFlag === 'cl' ? 'h-10' : 'h-8'" class=" hover:h-9 pl-2 pb-2 transition-all duration-200">
+                    </button>
+                    <button @click="activeFlag = 'col'; localStorage.setItem('activeFlag', 'col')"  :class="activeFlag === 'col' ? '' : ''" >
+                        <img :src="activeFlag === 'col' ? '../img/colombia.png' : '../img/colombia_gris.png'" alt="colombia_flag" :class="activeFlag === 'col' ? 'h-10' : 'h-8'" class="hover:h-9  pl-2 pb-2 transition-all duration-200">
+                    </button>
+                    <button @click="activeFlag = 'uy'; localStorage.setItem('activeFlag', 'uy')" :class="activeFlag === 'uy' ? '' : ''" >
+                        <img :src="activeFlag === 'uy' ? '../img/uruguay.png' : '../img/uruguay_gris.png'" alt="uruguay_flag" :class="activeFlag === 'uy' ? 'h-10' : 'h-8'" class="hover:h-9  pl-2 pb-2 transition-all duration-200">
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-4">
+                            <a href="./index.html"><img  src="../img/logo_oval_cl_sin_texto.png" alt="RyCE Logo" class="h-10"> </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Right side buttons -->
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <a href="../login.html" class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg text-nowrap">Iniciar sesión</a>
+                        </div>
+                        
+                        <!-- Mobile menu button -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-full focus:outline-none">
+                            <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+                            <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu -->
+                <div x-show="mobileMenuOpen" class="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-dark-700">
+                    <div class="flex flex-col space-y-3">
+                        <a href="#inicio" class="py-2 hover:bg-gray-100">Iniciar Sesión</a>
+                        <a href="#inicio" class="py-2 hover:bg-gray-100">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Nueva Sección: Verificación del Cumplimiento de obligaciones Laborales y Previsionales -->
+    <section class="py-20 bg-gray-100 dark:bg-dark-800">
+        <div class="container mx-auto px-6">
+            <nav class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                <a href="./index.html" class="hover:text-primary">Inicio</a>
+                <span class="mx-2">/</span>
+                <span class="text-primary">Cumplimiento de Obligaciones Laborales y Previsionales</span>
+            </nav>
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <br>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4 font-heading">Cumplimiento de obligaciones Laborales y Previsionales</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <img src="../img/ia (6).jpeg" alt="Verificación de Cumplimiento" class="shadow-lg mb-6">
+                </div>
+                <div>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 text-justify">
+                        Por requerimiento de la subcontratación, este servicio está diseñado para colaborar con las empresas principales a monitorear y asegurar el cumplimiento de sus empresas de servicios con la normativa laboral y previsional vigente en toda América Latina, garantizando el pago íntegro de las remuneraciones y aportaciones sociales.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 text-justify">
+                        Nuestro servicio está diseñado para ayudar a las empresas principales a monitorear y asegurar el cumplimiento de sus empresas de servicios con la normativa laboral y previsional vigente en toda América Latina, garantizando el pago íntegro de las remuneraciones y aportaciones sociales.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 text-justify">
+                        En países como Chile, donde la Ley 20.123 y otras regulaciones regionales, exigen a las empresas principales un monitoreo estricto de estas materias respecto de sus empresas de servicio, so pena de responder solidariamente de estas obligaciones, en virtud de ello, OVAL ofrece una solución integral que evita o reduce la responsabilidad solidaria de las empresas principales.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4 text-justify">
+                        A través de un sistema avanzado, OVAL monitorea mensualmente el cumplimiento de las obligaciones laborales y previsionales respecto de cada trabajador de las empresas contratistas y subcontratistas que han prestado servicios para la empresa principal.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 max-w-6xl mx-auto">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-6">Este servicio proporciona a la gestión de las empresas contratistas:</h3>
+                
+                <!-- <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow ">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Mejora Continua</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Con la metodología de OVAL, se emiten certificados de cumplimiento mensual, donde se levantan las contingencias especificas por cada trabajador, lo que permitirá a la empresa de servicios conocer las brechas que debe mejorar.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Mejores prácticas de cumplimiento</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Considerando la transversalidad de los derechos laborales y de nuestra experiencia en las distintas legislaciones latinoamericanas, nos da la posibilidad de ofrecer a nuestros clientes las mejores prácticas en materia laboral, sobre todo en aquellos aspectos que no están claramente regulados.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Plataforma online intuitiva</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Un software fácil de usar, lo que permite consultar y descargar la documentación histórica de los trabajadores verificados y revisar los distintos informes requeridos por la empresa principal, en tiempo real.
+                        </p>
+                    </div>
+                </div> -->
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow">
+                        <img src="../img/mejora_continua.jpg" alt="Mejora Continua" class="w-full h-40 object-cover rounded-t-lg mb-4">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Mejora Continua</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Con la metodología de OVAL, se emiten certificados de cumplimiento mensual, donde se levantan las contingencias especificas por cada trabajador, lo que permitirá a la empresa de servicios conocer las brechas que debe mejorar.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow">
+                        <img src="../img/mejores_practicas.jpg" alt="Mejores prácticas" class="w-full h-40 object-cover rounded-t-lg mb-4">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Mejores prácticas de cumplimiento</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Considerando la transversalidad de los derechos laborales y de nuestra experiencia en las distintas legislaciones latinoamericanas, nos da la posibilidad de ofrecer a nuestros clientes las mejores prácticas en materia laboral, sobre todo en aquellos aspectos que no están claramente regulados.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow">
+                        <img src="../img/plataforma_online.jpg" alt="Plataforma online" class="w-full h-40 object-cover rounded-t-lg mb-4">
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">Plataforma online intuitiva</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-justify">
+                            Un software fácil de usar, lo que permite consultar y descargar la documentación histórica de los trabajadores verificados y revisar los distintos informes requeridos por la empresa principal, en tiempo real.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-12">
+                    <!-- Política de Calidad Collapsible -->
+                    <div x-data="{ open: false }" class="mb-4">
+                        <button @click="open = !open" class="w-full flex justify-between items-center bg-gray-50 dark:bg-dark-900 hover:bg-gray-100 dark:hover:bg-dark-600 p-6 rounded-lg shadow transition-colors">
+                            <h4 class="text-xl font-semibold text-gray-800 dark:text-white">Términos y Condiciones del Servicio</h4>
+                            <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'" class="text-primary"></i>
+                        </button>
+                        <div x-show="open" class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow mt-2">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                Oval Ltda., mantiene disponible a través de su página Web www.Oval.cl la siguiente información:
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2 text-justify">
+                                    <li>
+                                        Información sobre el proceso de verificación del cumplimiento de obligaciones laborales y previsionales Basados en la circular N°148 de la Dirección del Trabajo.
+                                    </li>
+                                </ul>
+                                <br>
+                                <img class="mx-auto" src="../img/cumplimiento_trabajadores_1.png" alt="">
+                                <br>
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li class="text-justify">
+                                        La Declaración de Imparcialidad de Oval Ltda. Para asegurar la independencia de sus actividades de verificación como Organismo de Verificación de Obligaciones Laborales y Previsionales, la alta Gerencia de Oval Ltda. establece lo siguiente:
+                                    </li>
+                                    <ul class="list-[circle] list-inside space-y-2 mt-2 pl-6 text-justify">
+                                        <li class="mb-2">Oval Ltda. constituye una persona jurídica independiente de las empresas contratistas y subcontratistas sometidas al procedimiento de verificación de obligaciones laborales y previsionales, manteniéndose libre de cualquier conflicto de interés que pudiese comprometer su imparcialidad. </li>
+                                        <li class="mb-2">Oval Ltda. y su personal no intervienen en actividades que puedan interferir en su independencia de juicio e integridad, atendido que no interviene en ninguna actividad relacionada con las empresas bajo su verificación, así como tampoco se encuentra vinculada a otra entidad legal que lo haga. </li>
+                                        <li class="mb-2">Oval Ltda. como Organismo de Verificación de Obligaciones Laborales Previsionales bajo el convenio INN-Ministerio del Trabajo es responsable y mantiene la autoridad de basar sus declaraciones de verificación en evidencias objetivas suficientes y apropiadas. </li>
+                                        <li class="mb-2">Oval Ltda. es responsable de la imparcialidad de sus actividades de verificación y no permite que presiones comerciales, económicas u cualesquiera otras presiones comprometan su imparcialidad </li>
+                                        <li class="mb-2">Oval Ltda. y su personal no tienen relación con ninguna entidad o persona natural que realice consultoría en las materias incluidas en el Convenio INN-Ministerio del Trabajo. </li>
+                                        <li class="mb-2">Oval Ltda. no realiza ningún tipo de consultoría, incluyendo en las materias contenidas en el Convenio INN-Ministerio del Trabajo. </li>
+                                    </ul>
+                                </ul>
+                                <br><br>
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>El alcance de las actividades de verificación que realiza Oval Ltda. se enmarca principalmente en:</li>
+                                    <ul class="list-[circle] list-inside space-y-2 mt-2 pl-6">
+                                        <li class="mb-2"><span class="font-bold">Fundamento Legal:</span> Basadas en la ley 20.123, que regula el trabajo en régimen de subcontratación.</li>
+                                        <li class="mb-2"><span class="font-bold">Verificación Mensual:</span> Oval Ltda. realiza verificaciones mensuales y emite certificados de cumplimiento que informan a la empresa principal sobre el estado de las obligaciones de pago del empresario, incluyendo remuneraciones, cotizaciones previsionales e indemnizaciones.</li>
+                                        <li class="mb-2"><span class="font-bold">Derecho y Obligación de Retención:</span> De acuerdo con la ley 20.123, la empresa principal tiene el derecho y la obligación de retener al empresario los montos informados como contingencia económica en los certificados de cumplimiento emitidos por Oval Ltda. Esto permite a la empresa principal reducir su responsabilidad de solidaria a subsidiaria. </li>
+                                    </ul>
+                                </ul>
+
+                                <br>
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Proceso de quejas (reclamos).</li>
+                                    <img class="max-w-2xl mx-auto" src="../img/cumplimiento_trabajadores_2.png" alt="">
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Proceso de apelaciones.</li>
+                                    <img class="max-w-2xl mx-auto" src="../img/cumplimiento_trabajadores_3.png" alt="">
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Oval Ltda., no otorga autorizaciones a sus clientes para que utilicen su marca.</li>
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Cualquier referencia a la verificación realizada por Oval Ltda., deberá ser consultada directamente al organismo de verificación antes de ser emitida.</li>
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Oval Ltda., no autoriza la reproducción total o parcial de sus certificados de verificación emitidos.</li>
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Se podrá consultar directamente a Oval Ltda., sobre la validez de un certificado emitido.</li>
+                                </ul>
+                                <br>
+
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                    <li>Adicionalmente Oval Ltda., mantiene disponible a solicitud lo siguiente:</li>
+                                    <ul class="list-[circle] list-inside space-y-2 mt-2 pl-6">
+                                        <li class="mb-2">Información clara, trazable y precisa sobre sus actividades y sobre los sectores en los que opera.</li>
+                                        <li class="mb-2">Estado de una declaración de verificación (certificado) dada.</li>
+                                        <li class="mb-2">Programas de verificación (Procedimiento de verificación y Circular 148 de la dirección del trabajo) aplicables y cualquier cambio. </li>
+                                        <li class="mb-2">Tarifas. </li>
+                                    </ul>
+                                </ul>
+                                <br>
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <!-- POLÍTICA DE CALIDAD Collapsible -->
+                    <div x-data="{ open: false }" class="mb-4">
+                        <button @click="open = !open" class="w-full flex justify-between items-center bg-gray-50 dark:bg-dark-900 hover:bg-gray-100 dark:hover:bg-dark-600 p-6 rounded-lg shadow transition-colors">
+                            <h4 class="text-xl font-semibold text-gray-800 dark:text-white">Política de Calidad</h4>
+                            <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'" class="text-primary"></i>
+                        </button>
+                        <div x-show="open" class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow mt-2">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                La Política de Calidad se encuentra difundida en dependencias de la empresa y su declaración es la siguiente:
+                            </p>
+                            <ol class="list-decimal list-inside text-gray-600 dark:text-gray-300 space-y-2">
+                                <li class="mb-2">Mantener eficazmente el funcionamiento de su sistema de calidad en base a la normativa NCh- ISO 17029: 2019</li>
+                                <li class="mb-2">Satisfacer plenamente los compromisos adquiridos con nuestros clientes y trabajadores, de forma que sus necesidades y expectativas sean identificadas y consideradas en todo momento, e incorporadas a nuestros servicios</li>
+                                <li class="mb-2">Promover el desarrollo personal y profesional de las personas que integran nuestra empresa</li>
+                                <li class="mb-2">Establecer un compromiso de mejora continua del sistema de gestión de la calidad</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- Nuestro Equipo de Verificación Collapsible -->
+                    <div x-data="{ open: false }">
+                        <button @click="open = !open" class="w-full flex justify-between items-center bg-gray-50 dark:bg-dark-900 hover:bg-gray-100 dark:hover:bg-dark-600 p-6 rounded-lg shadow transition-colors">
+                            <h4 class="text-xl font-semibold text-gray-800 dark:text-white">Nuestro equipo de Verificación</h4>
+                            <i :class="open ? 'fas fa-chevron-up' : 'fas fa-chevron-down'" class="text-primary"></i>
+                        </button>
+                        <div x-show="open" class="bg-gray-50 dark:bg-dark-900 p-6 rounded-lg shadow mt-2">
+                            <p class="text-gray-600 dark:text-gray-300 mb-4 text-justify">
+                                En OVAL, contamos con un equipo profesional y comprometido con la excelencia en la verificación de antecedentes laborales y previsionales. Nuestro trabajo se basa en la rigurosidad técnica, la confidencialidad y el cumplimiento normativo, contribuyendo a una gestión responsable y transparente de los contratistas y sus trabajadores.
+                            </p>
+
+                            <div class="mt-6">
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full bg-white dark:bg-dark-800 rounded-lg overflow-hidden">
+                                        <thead>
+                                            <tr class="bg-gray-100 dark:bg-dark-900">
+                                                <th class="py-2 px-4 text-left">Objetivo de Calidad</th>
+                                                <th class="py-2 px-4 text-left">Indicador</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Cumplimiento Legal y Normativo</td>
+                                                <td class="py-2 px-10">Porcentaje de auditorías y asesorías que cumplen con normativas</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10" rowspan="4">Satisfacción del Cliente</td>
+                                                <td class="py-2 px-10">Índice de satisfacción del cliente Principal</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Índice de satisfacción del cliente Contratista</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Tiempo de respuesta a consultas y solicitudes</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Tasa de errores en el servicio</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10" rowspan="2">Promoción de colaboradores</td>
+                                                <td class="py-2 px-10">Número de sesiones de capacitación realizadas</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Porcentaje de colaboradores evaluados</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10" rowspan="2">Mejora Continua</td>
+                                                <td class="py-2 px-10">Número de proyectos de mejora implementados</td>
+                                            </tr>
+                                            <tr class="border-b border-gray-200 dark:border-dark-600">
+                                                <td class="py-2 px-10">Índice de satisfacción de desarrollos tecnológicos procesos internos</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <h5 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Liderazgo del área</h5>
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2 text-justify">
+                                    <li><strong>Víctor Oliva - Gerente Técnico:</strong> Responsable de la dirección técnica del servicio de verificación, velando por la correcta aplicación de criterios normativos y la calidad de los procesos.</li>
+                                    <li><strong>Deisy Soto - Jefa de Operaciones:</strong> Encargada de la coordinación operativa del equipo, asegurando la eficiencia en los procesos de revisión, análisis y entrega de resultados a nuestros clientes.</li>
+                                    <li><strong>Macarena Pezoa - Ejecutiva de Atención a Contratistas:</strong> Gestiona la relación con las empresas contratistas, brindando soporte, orientación y seguimiento durante todo el proceso de verificación.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <h5 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Equipo de auditores y analistas</h5>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">
+                                    Nuestro equipo está conformado por profesionales especializados en revisión documental, cumplimiento previsional y normativas laborales. Son quienes ejecutan las labores de análisis, detección de hallazgos y emisión de certificados de cumplimiento:
+                                </p>
+                                <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-1">
+                                    <li>Carolina Sandoval</li>
+                                    <li>Jaquelin Quiñones</li>
+                                    <li>Jocelyn Huaiquil</li>
+                                    <li>Marcela Quiñones</li>
+                                    <li>Magnovi Vásquez</li>
+                                    <li>Nataly Stuardo</li>
+                                    <li>Nicolás Segura</li>
+                                    <li>Sandra Troncoso</li>
+                                </ul>
+                                <p class="text-gray-600 dark:text-gray-300 mt-4"> Este equipo representa el pilar técnico del servicio de verificación, contribuyendo con su experiencia y compromiso al cumplimiento de los más altos estándares exigidos por nuestros clientes. </p>
+                                <br>
+                                <img class="max-w-2xl mx-auto" src="../img/cumplimiento_trabajadores_4.png" alt="">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-dark-900 text-gray-600 dark:text-gray-400">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Logo and Social -->
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <a href="#"><img src="../img/logo_oval_cl_sin_texto.png" alt="OVAL Logo" class="h-10"></a>
+                    </div>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Chile - Concepción Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Concepción</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Prat 199, Torre B, 4to Piso, Of. 401</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Asistente Automático: 41 279 4320</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Chile - Santiago Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Santiago</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Serrano 73, oficina 816</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Certificación Laboral:<br>Deisy Soto (dsoto@oval.cl)<br>+56 9 6496 5615</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Carolina Sandoval (csandoval@oval.cl)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-headset mr-3 text-primary"></i>
+                            <span>Soporte Técnico:<br>Macarena Pezoa (soporte@oval.cl)<br>2 3288 0166</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Uruguay Office -->
+                <!-- <div class="md:col-span-3 lg:col-span-1">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">URUGUAY - Montevideo</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Avenida Uruguay 1575, oficina 402</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Teléfono: 47237322</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 8:30-11:30</span>
+                        </li>
+                    </ul>
+                </div> -->
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 dark:border-dark-700 mt-12 pt-8 text-center">
+                <p>OVAL | Organismo verificador de antecedentes laborales &copy; 2020</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <script src="../script.js"></script>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!-- <html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl' }" x-init="darkMode && document.documentElement.classList.add('dark')"> -->
+    <html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl', activeFlag: localStorage.getItem('activeFlag') }" x-init="darkMode && document.documentElement.classList.add('dark')">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./img/favicon2.png">
+    <!-- <title>Future Academy - Education for Tomorrow</title> -->
+    <title>OVAL | Auditoría de Acreditación Laboral</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        //primary: '#d5a539',
+                        //primary: '#002c6a', /* azul */
+                        primary: '#bc0100', /* rojo */
+                        dark: {
+                            800: '#121826',
+                            900: '#0B0E15',
+                        },
+                        secondary: '#002c6a'
+                    },
+                    fontFamily: {
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wavy-bg {
+            position: relative;
+        }
+
+        .wavy-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-bg::after {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .wavy-top {
+            position: relative;
+        }
+
+        .wavy-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-top::before {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dark .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide {
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .bg-blur {
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom scrollbar for dark mode */
+        .dark ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1a2438;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="font-body bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 transition-colors duration-300" @scroll.window="handleScroll()">
+    <!-- Header with Slider -->
+    <header id="inicio" class="relative">
+        <!-- Sticky Navigation -->
+        <nav x-data="{ mobileMenuOpen: false }" class="fixed top-0 left-0 w-full sticky-nav bg-white/90 dark:bg-dark-900 bg-blur" :class="{ 'nav-scrolled': windowScroll > 50 }">
+            <div class="container mx-auto px-6 py-4">
+
+                <div class="flex items-center justify-end" >
+                    <button @click="darkMode = !darkMode; $nextTick(() => { localStorage.setItem('dark', darkMode); document.documentElement.classList.toggle('dark', darkMode) })" class="pl-2 pb-2 pr-2  rounded-full focus:outline-none">
+                        <i x-show="!darkMode" class="fas fa-moon text-gray-700"></i>
+                        <i x-show="darkMode" class="fas fa-sun text-yellow-300"></i>
+                    </button>
+
+                    <button @click="activeFlag = 'cl'; localStorage.setItem('activeFlag', 'cl')"  :class="activeFlag === 'cl' ? '' : ''" >
+                        <img :src="activeFlag === 'cl' ? './img/chile.png' : './img/chile_gris.png'" alt="chile_flag" :class="activeFlag === 'cl' ? 'h-10' : 'h-8'" class=" hover:h-9 pl-2 pb-2 transition-all duration-200">
+                    </button>
+                    <button @click="activeFlag = 'col'; localStorage.setItem('activeFlag', 'col')"  :class="activeFlag === 'col' ? '' : ''" >
+                        <img :src="activeFlag === 'col' ? './img/colombia.png' : './img/colombia_gris.png'" alt="colombia_flag" :class="activeFlag === 'col' ? 'h-10' : 'h-8'" class="hover:h-9  pl-2 pb-2 transition-all duration-200">
+                    </button>
+                    <button @click="activeFlag = 'uy'; localStorage.setItem('activeFlag', 'uy')" :class="activeFlag === 'uy' ? '' : ''" >
+                        <img :src="activeFlag === 'uy' ? './img/uruguay.png' : './img/uruguay_gris.png'" alt="uruguay_flag" :class="activeFlag === 'uy' ? 'h-10' : 'h-8'" class="hover:h-9  pl-2 pb-2 transition-all duration-200">
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-4">
+                            <a href="./index.html"><img  src="./img/logo_oval_cl_sin_texto.png" alt="RyCE Logo" class="h-10"> </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center space-x-6">
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="./index.html#inicio" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Inicio</a>
+                            </button>
+
+                        </div>
+
+                        <!-- about-->
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="./index.html#about" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Quiénes Somos</a>
+                            </button>
+                        </div>
+
+                        <div class="relative group" x-data="{ open: false }">
+                            <button @click="open = !open" class="flex items-center font-medium hover:text-primary transition-colors">
+                                <p class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Servicios</p>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div x-show="open" @click.away="open = false"
+                                class="absolute left-0 mt-2 w-72 bg-white dark:bg-dark-800 rounded-md shadow-lg z-10">
+                                <a href="./auditoria-acreditacion-laboral.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700 dark:hover:text-primary">Acreditación Laboral</a>
+                                <a href="./auditoria-terreno.html"              class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700 dark:hover:text-primary">Auditoría en Terreno</a>
+                                <a href="./documentacion-controlada.html"       class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700 dark:hover:text-primary">Documentación Controlada</a>
+                                <a href="./verificacion-cumplimiento.html"      class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700 dark:hover:text-primary">Verificación de cumplimiento obligaciones</a>
+                            </div>
+                        </div>
+                    
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="./index.html#ventajas" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Ventajas</a>
+                            </button>
+                        </div>
+
+                        <button class="flex items-center font-medium hover:text-primary transition-colors">
+                            <a href="./index.html#experiencia" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Experiencia</a>
+                        </button>
+                        <button class="flex items-center font-medium hover:text-primary transition-colors">
+                            <a href="./contacto.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Contacto</a>
+                        </button>
+                    </div>
+
+                    
+                    <!-- Right side buttons -->
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <a href="./login.html" class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg text-nowrap">Iniciar sesión</a>
+                        </div>
+                        
+                        <!-- Mobile menu button -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-full focus:outline-none">
+                            <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+                            <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu -->
+                <div x-show="mobileMenuOpen" class="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-dark-700">
+                    <div class="flex flex-col space-y-3">
+                        <a href="./index.html#inicio" class="py-2 hover:bg-gray-100">Inicio</a>
+                        <a href="./index.html#about" class="py-2 hover:bg-gray-100">Quiénes Somos</a>
+                        
+                        <div x-data="{ open: false }">
+                            <button @click="open = !open" class="w-full flex justify-between items-center py-2">
+                                <a href="./index.html#servicios" class="py-2 hover:bg-gray-100">Servicios</a>
+                                <i class="fas fa-chevron-down text-xs transition-transform duration-200" :class="{ 'transform rotate-180': open }"></i>
+                            </button>
+                            <div x-show="open" class="pl-4 mt-2 space-y-2">
+                                <a href="./auditoria-acreditacion-laboral.html" class="block py-1">Acreditación Laboral</a>
+                                <a href="./auditoria-terreno.html" class="block py-1">Auditoría en Terreno</a>
+                                <a href="./documentacion-controlada.html" class="block py-1">Documentación Controlada</a>
+                                <a href="./verificacion-cumplimiento.html" class="block py-1">Verificación de cumplimiento obligaciones</a>
+                            </div>
+                        </div>
+                        <a href="./index.html#ventajas" class="py-2 hover:bg-gray-100">Ventajas</a>
+                        <a href="./index.html#experiencia" class="py-2 hover:bg-gray-100">Experiencia</a>
+                        <a href="./index.html#contacto" class="py-2 hover:bg-gray-100">Contacto</a>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Servicio Section -->
+    <section id="auditoria" class="py-40 bg-gray-100 dark:bg-dark-800">
+        <div class="container mx-auto px-6">
+            <nav class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                <a href="./index.html" class="hover:text-primary">Inicio</a>
+                <span class="mx-2">/</span>
+                <span class="text-primary">Auditoría de Acreditación Laboral</span>
+            </nav>
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4 font-heading">Auditoría de Acreditación
+                    Laboral</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 text-justify">
+                        <!-- Sostenemos que no basta con cumplir las obligaciones laborales y de seguridad, sino que también
+                        es muy importante que las empresas puedan demostrar mediante las pruebas documentales, este
+                        cumplimiento. -->
+                        Sostenemos que no basta con cumplir las obligaciones laborales y de seguridad, sino que también es muy importante que las empresas puedan demostrar, mediante las pruebas documentales, este cumplimiento.
+
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 text-justify">
+                        <!-- OVAL ha desarrollado este instrumento orientado a evaluar la forma y eficacia de toda la
+                        documentación que debe estar en poder del empleador, para acreditar el cumplimiento de las
+                        obligaciones laborales, previsionales y de seguridad, por lo tanto, la revisión se realiza en
+                        las oficinas de la empresa contratista, respecto de todos los trabajadores que intervienen en
+                        los servicios encomendados por la empresa principal. -->
+                        OVAL ha desarrollado este instrumento orientado a evaluar la forma y eficacia de toda la documentación que debe estar en poder del empleador para acreditar el cumplimiento de las obligaciones laborales, previsionales y de seguridad, por lo tanto, la revisión se realiza en las oficinas de la empresa contratista, respecto de todos los trabajadores que intervienen en los servicios encomendados por la empresa principal.
+
+                    </p>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 text-justify">
+                        <!-- Para la empresa principal, esta auditoría representa una herramienta eficaz para fiscalizar a
+                        sus empresas de servicio respecto del cumplimiento de las obligaciones laborales, previsionales
+                        y seguridad. -->
+                        Para la empresa principal, esta auditoría representa una herramienta eficaz para fiscalizar a sus empresas de servicio respecto del cumplimiento de las obligaciones laborales, previsionales y seguridad.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex justify-center">
+                        <img src="./img/ia-(1).png" alt="Auditoría en terreno" class="shadow-xl max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-dark-900 text-gray-600 dark:text-gray-400">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Logo and Social -->
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <a href="./index.html"><img src="./img/logo_oval_cl_sin_texto.png" alt="OVAL Logo" class="h-10"></a>
+                    </div>
+                    <!-- <div class="flex space-x-4 pt-2">
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div> -->
+                </div>
+                
+                <!-- Chile - Control Documental -->
+                <div class="flex flex-row justify-end">
+                    <!-- <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Control Documental</h3> -->
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span>soporte@ovalcontrol.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>+56 9 5160 0064</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span><b>Santiago: </b> Serrano 73, oficina 816</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span><b>Concepción: </b>Avenida Prat 199, edificio B, oficina 401</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Chile - Verificación -->
+                <!-- <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Verificación</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span>soporte@ovalcontrol.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>+56 2 3288 0166</span>
+                        </li>
+                        
+                    </ul>
+                </div> -->
+                
+                <!-- Uruguay Office -->
+                <!-- <div class="md:col-span-3 lg:col-span-1">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">URUGUAY - Montevideo</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Avenida Uruguay 1575, oficina 402</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Teléfono: 47237322</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 8:30-11:30</span>
+                        </li>
+                    </ul>
+                </div> -->
+            </div>
+            
+            <!-- Copyright -->
+           <!--  <div class="border-t border-gray-200 dark:border-dark-700 mt-12 pt-8 text-center">
+                <p>OVAL | Organismo verificador de antecedentes laborales &copy; 2020</p>
+            </div> -->
+        </div>
+    </footer>
+
+    
+
+    <script src="./script.js"></script>
+</html>

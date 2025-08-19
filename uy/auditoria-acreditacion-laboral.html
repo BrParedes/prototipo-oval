@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl' }"
+    x-init="darkMode && document.documentElement.classList.add('dark')">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../img/logo_oval_cl_sin_texto.png">
+    <!-- <title>Future Academy - Education for Tomorrow</title> -->
+    <title>OVAL | Auditoría de Acreditación Laboral</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        //primary: '#d5a539',
+                        //primary: '#002c6a', /* azul */
+                        primary: '#bc0100', /* rojo */
+                        dark: {
+                            800: '#121826',
+                            900: '#0B0E15',
+                        },
+                        secondary: '#002c6a'
+                    },
+                    fontFamily: {
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wavy-bg {
+            position: relative;
+        }
+
+        .wavy-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-bg::after {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .wavy-top {
+            position: relative;
+        }
+
+        .wavy-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .dark .wavy-top::before {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .dark .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide {
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .bg-blur {
+            backdrop-filter: blur(10px);
+        }
+
+        /* Custom scrollbar for dark mode */
+        .dark ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #1a2438;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="font-body bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 transition-colors duration-300" @scroll.window="handleScroll()">
+    <!-- Header with Slider -->
+    <header id="inicio" class="relative">
+        <!-- Sticky Navigation -->
+        <nav x-data="{ mobileMenuOpen: false }" class="fixed top-0 left-0 w-full sticky-nav bg-white/90 dark:bg-dark-900 bg-blur" :class="{ 'nav-scrolled': windowScroll > 50 }">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-end">
+                    <button @click="darkMode = !darkMode; $nextTick(() => { localStorage.setItem('dark', darkMode); document.documentElement.classList.toggle('dark', darkMode) })" class="pl-2 pb-2 pr-2  rounded-full focus:outline-none">
+                        <i x-show="!darkMode" class="fas fa-moon text-gray-700"></i>
+                        <i x-show="darkMode" class="fas fa-sun text-yellow-300"></i>
+                    </button>
+
+
+                    <a href="#" title="Chile" class="h-10"><img class="h-8 hover:h-9 pl-2 pb-2  transition-all duration-200"src="../img/chile.png" alt="chile_flag"></a>
+                    <a href="#" title="Colombia" class="h-10"><img class="hover:h-9 h-8 pl-2 pb-2 transition-all duration-200"src="../img/colombia.png" alt="colombia_flag"></a>
+                    <a href="#" title="Uruguay" class="h-10"><img class="hover:h-9 h-8 pl-2 pb-2 transition-all duration-200"src="../img/uruguay.png" alt="uruguay_flag"></a>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-4">
+                            <a href="./index.html"><img  src="../img/logo_oval_cl_sin_texto.png" alt="RyCE Logo" class="h-10"> </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Right side buttons -->
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <a href="../login.html" class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg text-nowrap">Iniciar sesión</a>
+                        </div>
+                        
+                        <!-- Mobile menu button -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-full focus:outline-none">
+                            <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+                            <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu -->
+                <div x-show="mobileMenuOpen" class="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-dark-700">
+                    <div class="flex flex-col space-y-3">
+                        <a href="#inicio" class="py-2 hover:bg-gray-100">Iniciar Sesión</a>
+                        <a href="#inicio" class="py-2 hover:bg-gray-100">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Servicio Section -->
+    <section id="auditoria" class="py-40 bg-gray-100 dark:bg-dark-800">
+        <div class="container mx-auto px-6">
+            <nav class="text-gray-600 dark:text-gray-300 text-sm mb-4">
+                <a href="./index.html" class="hover:text-primary">Inicio</a>
+                <span class="mx-2">/</span>
+                <span class="text-primary">Auditoría de Acreditación Laboral</span>
+            </nav>
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Auditoría de Acreditación
+                    Laboral</h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 text-justify">
+                        Sostenemos que no basta con cumplir las obligaciones laborales y de seguridad, sino que también
+                        es muy importante que las empresas puedan demostrar mediante las pruebas documentales, este
+                        cumplimiento.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6 text-justify">
+                        OVAL ha desarrollado este instrumento orientado a evaluar la forma y eficacia de toda la
+                        documentación que debe estar en poder del empleador, para acreditar el cumplimiento de las
+                        obligaciones laborales, previsionales y de seguridad, por lo tanto, la revisión se realiza en
+                        las oficinas de la empresa contratista, respecto de todos los trabajadores que intervienen en
+                        los servicios encomendados por la empresa principal.
+                    </p>
+
+                    <p class="text-lg text-gray-600 dark:text-gray-300 text-justify">
+                        Para la empresa principal, esta auditoría representa una herramienta eficaz para fiscalizar a
+                        sus empresas de servicio respecto del cumplimiento de las obligaciones laborales, previsionales
+                        y seguridad.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex justify-center">
+                        <img src="../img/ia (1).jpeg" alt="Auditoría en terreno" class="shadow-xl max-w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 dark:bg-dark-900 text-gray-600 dark:text-gray-400">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Logo and Social -->
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <a href="#"><img src="../img/logo_oval_cl_sin_texto.png" alt="OVAL Logo" class="h-10"></a>
+                    </div>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Chile - Concepción Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Concepción</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Prat 199, Torre B, 4to Piso, Of. 401</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Asistente Automático: 41 279 4320</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Chile - Santiago Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Santiago</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Serrano 73, oficina 816</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Certificación Laboral:<br>Deisy Soto (dsoto@oval.cl)<br>+56 9 6496 5615</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Carolina Sandoval (csandoval@oval.cl)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-headset mr-3 text-primary"></i>
+                            <span>Soporte Técnico:<br>Macarena Pezoa (soporte@oval.cl)<br>2 3288 0166</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Uruguay Office -->
+                <!-- <div class="md:col-span-3 lg:col-span-1">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">URUGUAY - Montevideo</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Avenida Uruguay 1575, oficina 402</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Teléfono: 47237322</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 8:30-11:30</span>
+                        </li>
+                    </ul>
+                </div> -->
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 dark:border-dark-700 mt-12 pt-8 text-center">
+                <p>OVAL | Organismo verificador de antecedentes laborales &copy; 2020</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <script src="../script.js"></script>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ darkMode: localStorage.getItem('dark') === 'true', language: 'cl' }" x-init="darkMode && document.documentElement.classList.add('dark')">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../img/logo_oval_cl_sin_texto.png">
+    <!-- <title>Future Academy - Education for Tomorrow</title> -->
+    <title>OVAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        //primary: '#d5a539',
+                        //primary: '#002c6a', /* azul */
+                        primary: '#bc0100', /* rojo */
+                        dark: {
+                            800: '#121826',
+                            900: '#0B0E15',
+                        },
+                        secondary: '#002c6a'
+                    },
+                    fontFamily: {
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                        'body': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .wavy-bg {
+            position: relative;
+        }
+        .wavy-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+        .dark .wavy-bg::after {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+        .wavy-top {
+            position: relative;
+        }
+        .wavy-top::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f9fafb' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            z-index: -1;
+        }
+        .dark .wavy-top::before {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23121826' fill-opacity='1' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .dark .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+        .slide {
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .bg-blur {
+            backdrop-filter: blur(10px);
+        }
+        /* Custom scrollbar for dark mode */
+        .dark ::-webkit-scrollbar {
+            width: 8px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1a2438;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4a5568;
+            border-radius: 4px;
+        }
+        
+        [x-cloak] { display: none !important; }
+
+        #ventajas-image {
+            transition: opacity 0.6s ease;
+        }
+
+
+    </style>
+</head>
+<body class="font-body bg-gray-50 text-gray-800 dark:bg-dark-900 dark:text-gray-200 transition-colors duration-300" @scroll.window="handleScroll()">
+    <!-- Header with Slider -->
+    <header id="inicio" class="relative h-screen">
+        <!-- Hero Slider -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="relative h-full w-full">
+
+                <!-- Slide 1 -->
+                <div class="slide active flex items-center justify-center bg-gradient-to-r from-dark-900 to-dark-800">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <video autoplay muted loop  src="../videos/video_2.mp4" class="absolute w-full h-full object-cover opacity-20 "></video>
+                    <div class="container mx-auto px-6 relative z-10 text-center">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-white animate-fade-in">
+                            Si pudiéramos resumir nuestros servicios en una frase, sería: <br><span class="text-primary">“Control Integral de Proveedores”</span>
+                        </h2> 
+                        <div class="flex flex-wrap1 justify-center gap-4">
+                            <a @click="loginOpen=true" class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg ">Iniciar sesión</a>
+                            <a href="#contact" class="px-8 py-3 bg-white hover:bg-gray-400 text-gray-800 font-medium rounded-lg transition-colors shadow-lg">Registrarse</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="slide flex items-center justify-center bg-gradient-to-r from-dark-900 to-dark-800"><!-- bg-gradient-to-r from-blue-900 to-blue-700 -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <video autoplay muted loop  src="../videos/video_5.mp4" class="absolute w-full h-full object-cover opacity-20 "></video>
+                    <div class="container mx-auto px-6 relative z-10 text-center">
+                        <!-- <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 text-white"> <span class="text-primary">Estándar </span>superior  en control de contratistas</h2> -->
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-white">Uno de nuestros principales objetivos es ayudar a las empresas contratistas a mejorar su desempeño, mitigar riesgos y generar valor a largo plazo.</h2>
+                        <!-- <p class="text-lg md:text-2xl max-w-3xl mx-auto mb-8 text-white/90">Automatización, transparencia y respaldo legal en cada proceso.</p> -->
+                        
+                        <a href="#servicios" class="px-6 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors">Nuestros servicios</a>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="slide flex items-center justify-center bg-gradient-to-r from-dark-900 to-dark-800"><!-- bg-gradient-to-r from-purple-900 to-indigo-700 -->
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    
+                    <video autoplay muted loop  src="../videos/video_4.mp4" class="absolute w-full h-full object-cover opacity-20 "></video>
+                    <div class="container mx-auto px-6 relative z-10 text-center">
+                        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 text-white">
+                            Contamos con una experiencia de más de 20 años en el control de proveedores de los distintos sectores productivos.
+                        </h2>
+                        <button class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg">Contáctanos</button>
+                    </div>
+                </div>
+                
+                <!-- Slide Indicators -->
+                <div class="absolute bottom-8 left-0 right-0 z-10 flex justify-center space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-white active:bg-primary focus:outline-none" @click="changeSlide(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white active:bg-primary focus:outline-none" @click="changeSlide(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-white active:bg-primary focus:outline-none" @click="changeSlide(2)"></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sticky Navigation -->
+        <nav x-data="{ mobileMenuOpen: false }" class="fixed top-0 left-0 w-full sticky-nav bg-white/90 dark:bg-dark-900 bg-blur" :class="{ 'nav-scrolled': windowScroll > 50 }">
+            <div class="container mx-auto px-6 py-4">
+
+                <div class="flex items-center justify-end">
+                    <button @click="darkMode = !darkMode; $nextTick(() => { localStorage.setItem('dark', darkMode); document.documentElement.classList.toggle('dark', darkMode) })" class="pl-2 pb-2 pr-2  rounded-full focus:outline-none">
+                        <i x-show="!darkMode" class="fas fa-moon text-gray-700"></i>
+                        <i x-show="darkMode" class="fas fa-sun text-yellow-300"></i>
+                    </button>
+
+
+                    <a href="../cl/index.html" title="Chile" class="h-10"><img class="h-8 hover:h-9 pl-2 pb-2  transition-all duration-200"src="../img/chile.png" alt="chile_flag"></a>
+                    <a href="../col/index.html" title="Colombia" class="h-10"><img class="hover:h-9 h-8 pl-2 pb-2 transition-all duration-200"src="../img/colombia.png" alt="colombia_flag"></a>
+                    <a href="../uy/index.html" title="Uruguay" class="h-10"><img class="hover:h-9 h-8 pl-2 pb-2 transition-all duration-200"src="../img/uruguay.png" alt="uruguay_flag"></a>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-4">
+                            <a href="./index.html"><img  src="../img/logo_oval_cl_sin_texto.png" alt="RyCE Logo" class="h-10"> </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden lg:flex items-center space-x-6">
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="#inicio" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Inicio</a>
+                            </button>
+
+                        </div>
+
+                        <!-- about-->
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="#about" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Quiénes Somos</a>
+                            </button>
+
+                        </div>
+
+                        <div class="relative group" x-data="{ open: false }">
+                            <button @click="open = !open" class="flex items-center font-medium hover:text-primary transition-colors">
+                                <p class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Servicios</p>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div x-show="open" @click.away="open = false"
+                                class="absolute left-0 mt-2 w-72 bg-white dark:bg-dark-800 rounded-md shadow-lg z-10">
+                                <a href="../uy/auditoria-acreditacion-laboral.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Acreditación Laboral</a>
+                                <a href="../uy/auditoria-terreno.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Auditoría en Terreno</a>
+                                <a href="../uy/documentacion-controlada.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Documentación Controlada</a>
+                                <a href="../uy/verificacion-cumplimiento.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Verificación de cumplimiento obligaciones</a>
+                            </div>
+                        </div>
+                    
+                        <div class="relative group">
+                            <button class="flex items-center font-medium hover:text-primary transition-colors">
+                                <a href="#ventajas" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Ventajas</a>
+                            </button>
+                        </div>
+
+                        <button class="flex items-center font-medium hover:text-primary transition-colors">
+                            <a href="#experiencia" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Experiencia</a>
+                        </button>
+                        <button class="flex items-center font-medium hover:text-primary transition-colors">
+                            <a href="../contacto.html" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-700">Contacto</a>
+                        </button>
+                    </div>
+
+                    
+                    <!-- Right side buttons -->
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <a href="../login.html" class="px-8 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors shadow-lg text-nowrap">Iniciar sesión</a>
+                        </div>
+                        
+                        <!-- Mobile menu button -->
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-full focus:outline-none">
+                            <i x-show="!mobileMenuOpen" class="fas fa-bars"></i>
+                            <i x-show="mobileMenuOpen" class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu -->
+                <div x-show="mobileMenuOpen" class="lg:hidden mt-4 py-4 border-t border-gray-200 dark:border-dark-700">
+                    <div class="flex flex-col space-y-3">
+                        <a href="#inicio" class="py-2 hover:bg-gray-100">Inicio</a>
+                        <a href="#about" class="py-2 hover:bg-gray-100">Quiénes Somos</a>
+                        
+                        <div x-data="{ open: false }">
+                            <button @click="open = !open" class="w-full flex justify-between items-center py-2">
+                                <a href="#servicios" class="py-2 hover:bg-gray-100">Servicios</a>
+                                <i class="fas fa-chevron-down text-xs transition-transform duration-200" :class="{ 'transform rotate-180': open }"></i>
+                            </button>
+                            <div x-show="open" class="pl-4 mt-2 space-y-2">
+                                <a href="#" class="block py-1">Acreditación Laboral</a>
+                                <a href="#" class="block py-1">Auditoría en Terreno</a>
+                                <a href="#" class="block py-1">Documentación Controlada</a>
+                                <a href="#" class="block py-1">Obligaciones Laborales y Previsionales</a>
+                            </div>
+                        </div>
+                        <a href="#about" class="py-2 hover:bg-gray-100">Ventajas</a>
+                        <a href="#about" class="py-2 hover:bg-gray-100">Experiencia</a>
+                        <a href="#about" class="py-2 hover:bg-gray-100">Contacto</a>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Seccion Sobre Nosotros -->
+    <section id="about" class="py-20 ">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Sobre <span class="text-primary">Oval
+                            Latam</span></h2>
+                    <p class="text-lg mb-6 text-justify">Oval es una empresa que nace en Chile y expande su presencia hacia Latinoamérica, con operaciones en Uruguay y una apertura de mercados en Colombia y Perú. Nos Posicionamos como un socio estratégico para empresas líderes en la región, destacándonos en el control y gestión de empresas proveedoras de bienes y servicios, asegurando información precisa y oportuna a empresas principales.</p>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class=" rounded-xl overflow-hidden flex justify-center">
+                        <img src="../img/mapa.png" alt="Students in classroom" class="w-50 h-auto w-1/2 rounded-full">
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Seccion ISO -->
+    <section class="bg-white dark:bg-dark-800 text-white">
+        <hr>
+        <div class="py-2 flex items-center justify-center gap-4 w-full"><!--  mb-8 -->
+            <div class="flex items-center">
+                <div class="text-primary mr-4 mt-1">
+                        <img class="h-24 w-24" src="../img/iso27001.png" alt="">
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-1 text-secondary dark:text-white">ISO 9001</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Sistema de gestión de calidad.</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <div class="text-primary mr-4 mt-1">
+                        <img class="h-24 w-24" src="../img/iso27001.png" alt="">
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-1 text-secondary dark:text-white">ISO 27001</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Sistema de la seguridad de la información.</p>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </section>
+
+    <!-- Seccion Numeros -->
+    <section class="py-16 bg-secondary dark:bg-dark-800 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">¿Por qué las empresas eligen Oval?</h2>
+                <p class="max-w-2xl mx-auto text-lg opacity-90">Oval no es solo una plataforma. Es una solución comprobada que acompaña a empresas y contratistas en su cumplimiento legal y operativo.
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl mb-2"><span>+</span><span id="contador">0</span></div>
+                    <p class="text-sm uppercase tracking-wider font-bold">Años de experiencia</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2"><span>+</span><span id="contador2">0</span></div>
+                    <p class="text-sm uppercase tracking-wider font-bold">Trabajadores verificados mensualmente</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2"><span>+</span><span id="contador3">0</span></div>
+                    <p class="text-sm uppercase tracking-wider font-bold">Documentos validados por año</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2"><span>+</span><span id="contador4">0</span></div>
+                    <p class="text-sm uppercase tracking-wider font-bold">Empresas han confiado en nosotros</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion Servicios -->
+    <section id="servicios" class="py-20 ">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Nuestros <span class="text-primary">Servicios</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+                <!-- <p class="max-w-2xl mx-auto text-gray-600 dark:text-gray-300">Ofrecemos herramientas para controlar proveedores de bienes y servicios en ámbitos legales, comerciales, financieros, tributarios y de compliance.</p> -->
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <a href="./auditoria-acreditacion-laboral.html" class="group hover:shadow-lg transition-all duration-500">
+                    <div class="relative overflow-hidden dark:bg-dark-700 transition-all duration-300 hover:-translate-y-2">
+                        <div class="h-48 overflow-hidden">
+                            <img src="../img/ia (1).jpeg" alt="Kindergarten" class="w-full h-full object-cover transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-semibold mb-2 dark:text-white group-hover:underline">
+                                Auditoría de Acreditación Laboral
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4 ">
+                                En esta auditoria se busca comprobar si la empresa contratista cuenta con la documentación necesaria para acreditar el cumplimiento normativo laboral administrativo, previsional y de seguridad.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="./auditoria-terreno.html" class="group hover:shadow-lg transition-all duration-500">
+                    <div class="relative overflow-hidden dark:bg-dark-700 transition-all duration-300 hover:-translate-y-2">
+                        <div class="h-48 overflow-hidden">
+                            <img src="../img/ia (3).jpeg" alt="Kindergarten" class="w-full h-full object-cover transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-semibold mb-2 dark:text-white group-hover:underline">
+                                Auditoría en Terreno
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">
+                                Esta es una auditoria que se realiza en el lugar donde se prestas los servicios, con la finalidad de comprobar el cumplimiento normativo laboral, de seguridad y medioambiental.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="./documentacion-controlada.html" class="group hover:shadow-lg transition-all duration-500">
+                    <div class="relative overflow-hidden dark:bg-dark-700 transition-all duration-300 hover:-translate-y-2">
+                        <div class="h-48 overflow-hidden">
+                            <img src="../img/ia5.jpeg" alt="Kindergarten" class="w-full h-full object-cover transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-semibold mb-2 dark:text-white group-hover:underline">
+                                Documentación Controlada
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">
+                                Este servicio consiste en recopilar, evaluar y mantener disponible en formato digital vía web, una serie de documentos, tanto de las empresas contratistas, como de sus trabajadores, vehículos u otras entidades que participan en la prestación de los servicios encomendados por la empresa principal.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="./verificacion-cumplimiento.html" class="group hover:shadow-lg transition-all duration-500">
+                    <div class="relative overflow-hidden dark:bg-dark-700 transition-all duration-300 hover:-translate-y-2">
+                        <div class="h-48 overflow-hidden">
+                            <img src="../img/ia.jpeg" alt="Kindergarten" class="w-full h-full object-cover transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-semibold mb-2 dark:text-white group-hover:underline">
+                                Verificación de Cumplimiento de Obligaciones Laborales y Previsionales
+                            </h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">
+                                Por requerimiento de la subcontratación, este servicio está diseñado para colaborar con las empresas principales a monitorear y asegurar el cumplimiento de sus empresas de servicios con la normativa laboral y previsional vigente en toda América Latina, garantizando el pago íntegro de las remuneraciones y aportaciones sociales.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion RYCE -->
+    <section class="py-20 bg-white dark:bg-dark-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">RYCE, <span class="text-primary">Registro y Contacto Empresarial</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+                <p class="max-w-4xl mx-auto text-lg text-gray-600 dark:text-gray-300 mb-8">
+                    Esta empresa forma parte del grupo OVAL, siendo sus principales objetivos: colaborar en la búsqueda y precalificación de proveedores, 
+                    realizando su evaluación en las variadas dimensiones empresariales. Y una vez que se han incorporado a la cadena productiva 
+                    se continua con su monitoreo permanente.
+                </p>
+            </div>
+
+            <div class="container mx-auto px-6 m-4 text-center">
+                <a href="https://ryce.cl" class="px-6 py-3 bg-primary hover:bg-secondary text-white font-medium rounded-lg transition-colors">Ir a Ryce</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <!-- Service 1 -->
+                <div class="dark:bg-dark-800 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="h-40 mb-4 overflow-hidden rounded-lg">
+                        <img src="../img/slide-1.jpg" alt="Registro de Proveedores" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">1. REGISTRO DE PROVEEDORES</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Llevamos el registro de proveedores de la empresa principal, aplicando un control permanente de los factores evaluados por RyCE 
+                        y monitoreo del cumplimiento normativo.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="dark:bg-dark-800 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="h-40 mb-4 overflow-hidden rounded-lg">
+                        <img src="../img/slide-2.jpg" alt="Gestión de Información" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">2. GESTIÓN Y ANÁLISIS DE LA INFORMACIÓN</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Ponemos a disposición de empresas principales, perfiles, currículums e informes de empresas proveedoras, elaborados mediante 
+                        el análisis de sus títulos societarios, documentos financieros, cumplimientos comerciales, tributarios, comportamiento laboral 
+                        y monitoreos de Compliance.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="dark:bg-dark-800 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="h-40 mb-4 overflow-hidden rounded-lg">
+                        <img src="../img/slide-3.jpg" alt="Monitoreo Compliance" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">3. MONITOREO DE COMPLIANCE</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        En esta materia aplicamos una basta cobertura de control de la debida diligencia en el cumplimiento legal, normativo y de 
+                        procedimientos internos de cada organización, controlando tanto en el ámbito de la empresa proveedora, como de sus socios 
+                        o propietarios finales.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="dark:bg-dark-800 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="h-40 mb-4 overflow-hidden rounded-lg">
+                        <img src="../img/slide-4.jpg" alt="Evaluación de Riesgos" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">4. EVALUACIÓN DE RIESGOS</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Con la información proporcionada por los proveedores, la información disponible en fuentes públicas y la resultante de los 
+                        informes elaborados por los profesionales de Ryce, aplicamos un modelo de evaluación de riesgos de los proveedores, lo que 
+                        permite determinar el riesgo financiero y empresarial, que representa cada una de las empresas proveedoras que forman parte 
+                        del registro.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="dark:bg-dark-800 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="h-40 mb-4 overflow-hidden rounded-lg">
+                        <img src="../img/slide-4.jpg" alt="Evaluación de Desempeño" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">5. EVALUACION DE DESEMPEÑO</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        El Sistema de Evaluación de Desempeño mide objetivamente el rendimiento de las empresas de servicio, mediante factores y 
+                        variables claves. Este sistema, integrado en una plataforma adaptable a las necesidades de cada principal, identifica 
+                        áreas de mejora, facilita la planificación de acciones correctivas y promueve el mejoramiento continuo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seccion ISO -->
+    <section class="bg-white dark:bg-dark-800 text-white ">
+        <hr>
+        <div class="py-2 flex items-center justify-center gap-4 w-full"><!--  mb-8 -->
+            <div class="flex items-center">
+                <div class="text-primary mr-4 mt-1">
+                        <img class="h-24 w-24" src="../img/iso27001.png" alt="">
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-1 text-secondary dark:text-white">ISO 9001</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Sistema de gestión de calidad.</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <div class="text-primary mr-4 mt-1">
+                        <img class="h-24 w-24" src="../img/iso27001.png" alt="">
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-1 text-secondary dark:text-white">ISO 27001</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Sistema de la seguridad de la información.</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <hr>
+    </section>
+
+    <!-- Seccion Ventajas -->
+    <!-- <section id="ventajas" class="py-20 bg-white dark:bg-dark-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Ventajas de <span class="text-primary">Oval</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-12">
+                
+                <div class="lg:w-1/3">
+                    <div class="space-y-4">
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-1">
+                            <h3 class="text-xl font-semibold">Certificación de Procesos y plataformas</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-2">
+                            <h3 class="text-xl font-semibold">Evaluación Permanente</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-3">
+                            <h3 class="text-xl font-semibold">Variados Canales de Contacto</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-4">
+                            <h3 class="text-xl font-semibold">Soporte Especializado</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-5">
+                            <h3 class="text-xl font-semibold">Optimización de Procesos</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-6">
+                            <h3 class="text-xl font-semibold">Capacitación permanente</h3>
+                        </button>
+                        <button class="servicio-btn w-full text-left px-6 py-2 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading font-heading" data-service="ventaja-7">
+                            <h3 class="text-xl font-semibold">Robusta estructura Informática</h3>
+                        </button>
+
+                    </div>
+                </div>
+
+                
+                <div class="lg:w-2/3">
+                    <div class="servicio-content" id="ventaja-1">
+                        <img src="../img/slider-11.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify ">Todos nuestros procesos y plataformas cuentan con certificación internacional ISO 9001,ISO 27.001 y normas locales como la NCh ISO 17029:2019.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-2">
+                        <img src="../img/slider-5.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Hemos implementado evaluaciones y encuestas permanentes a cada una de las operaciones que forman parte de nuestros servicios, lo que permite ir detectando las brechas de mejoras en tiempo real.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-3">
+                        <img src="../img/slider-8.jpeg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Para una mejor atención de las empresas de servicio, además del front office, se han habilitado los siguientes canales de contacto para consultas: correo electrónico, chat directo y ticket en la plataforma, reuniones on line y reuniones presenciales. Además, hemos implementado una serie de procedimientos de seguimiento por parte de nuestros analistas y ejecutivos, lo que permite una comunicación permanentemente con las empresas de servicios con el objeto de alertar algún incumplimiento.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-4">
+                        <img src="../img/slider-7.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Contamos con un equipo multidisciplinario que ofrece asesoramiento técnico y soluciones personalizadas para cada necesidad del cliente.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-5">
+                        <img src="../img/slider-9.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Nuestras soluciones tecnológicas agilizan la gestión documental, reduciendo errores administrativos y tiempos de respuesta.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-6">
+                        <img src="../img/slider-6.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Nos ocupamos permanentemente de generar los instructivos y citar a capacitación de las empresas de servicios para facilitar operación y cumplimiento en la plataforma de OVAL CONTROL.</p>
+                    </div>
+
+                    <div class="servicio-content" id="ventaja-7">
+                        <img src="../img/slider-10.jpg" alt="" class="mb-2 w-full h-64 object-cover">
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 mt-4 text-justify">Por su importancia e impacto en la prestación de los servicios, hemos implementado una plataforma, denominada Oval Control, que combina tecnología avanzada con una interfaz intuitiva, para optimizar procesos y garantizar la accesibilidad de la información en tiempo real, lo que facilita la gestión, el control y la transparencia en el cumplimiento normativo de las empresas principales y sus contratistas. Además, esta plataforma esta alojada en una estructura de servidores ubicados en distintos data center de Canadá y EEUU.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Seccion Ventajas -->
+    <section id="ventajas" class="py-20 bg-white dark:bg-dark-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Ventajas de <span class="text-primary">Oval</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Left Side - Navigation Buttons and Content -->
+                <div class="lg:w-1/2">
+                    <div class="space-y-4">
+                        <!-- Ventaja 1 -->
+                        <div class="ventaja-item" id="ventaja-1">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-1">
+                                <h3 class="text-xl font-semibold">Certificación de Procesos y plataformas</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Todos nuestros procesos y plataformas cuentan con certificación internacional ISO 9001,ISO 27.001 y normas locales como la NCh ISO 17029:2019.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 2 -->
+                        <div class="ventaja-item" id="ventaja-2">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-2">
+                                <h3 class="text-xl font-semibold">Evaluación Permanente</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Hemos implementado evaluaciones y encuestas permanentes a cada una de las operaciones que forman parte de nuestros servicios, lo que permite ir detectando las brechas de mejoras en tiempo real.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 3 -->
+                        <div class="ventaja-item" id="ventaja-3">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-3">
+                                <h3 class="text-xl font-semibold">Variados Canales de Contacto</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Para una mejor atención de las empresas de servicio, además del front office, se han habilitado los siguientes canales de contacto para consultas: correo electrónico, chat directo y ticket en la plataforma, reuniones on line y reuniones presenciales. Además, hemos implementado una serie de procedimientos de seguimiento por parte de nuestros analistas y ejecutivos, lo que permite una comunicación permanentemente con las empresas de servicios con el objeto de alertar algún incumplimiento.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 4 -->
+                        <div class="ventaja-item" id="ventaja-4">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-4">
+                                <h3 class="text-xl font-semibold">Soporte Especializado</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Contamos con un equipo multidisciplinario que ofrece asesoramiento técnico y soluciones personalizadas para cada necesidad del cliente.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 5 -->
+                        <div class="ventaja-item" id="ventaja-5">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-5">
+                                <h3 class="text-xl font-semibold">Optimización de Procesos</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Nuestras soluciones tecnológicas agilizan la gestión documental, reduciendo errores administrativos y tiempos de respuesta.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 6 -->
+                        <div class="ventaja-item" id="ventaja-6">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-6">
+                                <h3 class="text-xl font-semibold">Capacitación permanente</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Nos ocupamos permanentemente de generar los instructivos y citar a capacitación de las empresas de servicios para facilitar operación y cumplimiento en la plataforma de OVAL CONTROL.</p>
+                            </div>
+                        </div>
+
+                        <!-- Ventaja 7 -->
+                        <div class="ventaja-item" id="ventaja-7">
+                            <button class="servicio-btn w-full text-left px-6 py-4 bg-gray-100 dark:bg-dark-800 rounded-lg transition-all hover:bg-primary hover:text-white font-heading flex justify-between items-center" data-service="ventaja-7">
+                                <h3 class="text-xl font-semibold">Robusta estructura Informática</h3>
+                                <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                            <div class="servicio-content hidden px-6 py-4 bg-gray-50 dark:bg-dark-800 rounded-b-lg">
+                                <p class="text-gray-600 dark:text-gray-300 text-justify">Por su importancia e impacto en la prestación de los servicios, hemos implementado una plataforma, denominada Oval Control, que combina tecnología avanzada con una interfaz intuitiva, para optimizar procesos y garantizar la accesibilidad de la información en tiempo real, lo que facilita la gestión, el control y la transparencia en el cumplimiento normativo de las empresas principales y sus contratistas. Además, esta plataforma esta alojada en una estructura de servidores ubicados en distintos data center de Canadá y EEUU.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 flex items-center justify-center">
+                    <div class=" w-full h-full flex items-center justify-center">
+                        <img id="ventajas-image" src="../img/slider-11.jpg" alt="Ventajas de Oval" class="h-full w-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Seccion Experiencia -->
+    <section id="experiencia" class="py-20 bg-white dark:bg-dark-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-6">Experiencia</h2>
+                    <div class="w-24 h-1 bg-primary mb-8"></div>
+                    <div class="space-y-6">
+                        <p class="text-lg text-gray-600 dark:text-gray-300 text-justify">
+                            <!-- En Oval contamos con más de 20 años de experiencia respaldando a empresas de sectores estratégicos como el forestal, pesquero, minero, industrial, energético, portuario, cementero y siderúrgico, además de ofrecer servicios aplicables a todos los rubros de la industria en Latinoamérica. -->
+                             En Oval contamos con más de 20 años de experiencia en sectores estratégicos como el forestal, pesquero, minero, industrial, energético, portuario, cementero y siderúrgico, además de ofrecer servicios aplicables a todos los rubros de la industria en Latinoamérica.
+                        </p>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 text-justify">
+                            <!-- Nuestra trayectoria nos ha permitido desarrollar un conocimiento profundo de las normativas laborales, previsionales y de seguridad, así como de los desafíos únicos que enfrentan las industrias en las que operamos. -->
+                             Nuestra trayectoria nos ha permitido desarrollar un conocimiento profundo de las normativas laborales, previsionales y de seguridad, así como de los desafíos únicos que enfrentan las industrias en las que operamos.
+                        </p>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 text-justify">
+                            <!-- Hemos trabajado con organizaciones de diversos tamaños y niveles de complejidad, desde operaciones en faenas remotas hasta procesos altamente especializados en plantas industriales. Este amplio espectro de experiencia nos ha posicionado como un referente en certificación y auditoría, gracias a nuestro enfoque multidisciplinario, herramientas tecnológicas de vanguardia y la capacidad de adaptar nuestros servicios a las necesidades específicas de cada industria. -->
+                             Hemos trabajado con organizaciones de diversos tamaños y niveles de complejidad, desde operaciones en faenas remotas hasta procesos altamente especializados en plantas industriales. Este amplio espectro de experiencia, aplicado con un enfoque multidisciplinario, utilizando herramientas tecnológicas de vanguardia y con la capacidad de adaptar nuestros servicios a las necesidades específicas de cada industria, nos ha posicionado como un referente en el control, certificación y auditoría de empresas proveedores de bienes y servicios.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class=" dark:bg-dark-800 rounded-xl overflow-hidden w-full h-96 flex items-center justify-center">
+                        <img src="../img/contratista9.gif" alt="Nuestra experiencia" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-dark-900 text-gray-600 dark:text-gray-400">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Logo and Social -->
+                <div>
+                    <div class="flex items-center space-x-4 mb-4">
+                        <a href="#"><img src="../img/logo_oval_cl_sin_texto.png" alt="OVAL Logo" class="h-10"></a>
+                    </div>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 dark:text-gray-400 hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Chile - Concepción Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Concepción</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Prat 199, Torre B, 4to Piso, Of. 401</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Asistente Automático: 41 279 4320</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Chile - Santiago Office -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">CHILE - Santiago</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Serrano 73, oficina 816</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Certificación Laboral:<br>Deisy Soto (dsoto@oval.cl)<br>+56 9 6496 5615</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user mr-3 text-primary"></i>
+                            <span>Carolina Sandoval (csandoval@oval.cl)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-headset mr-3 text-primary"></i>
+                            <span>Soporte Técnico:<br>Macarena Pezoa (soporte@oval.cl)<br>2 3288 0166</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 9:00-13:00 y 15:00-18:00<br>V 9:00-13:00 y 15:00-17:30</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Uruguay Office -->
+                <!-- <div class="md:col-span-3 lg:col-span-1">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">URUGUAY - Montevideo</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span>Avenida Uruguay 1575, oficina 402</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-primary"></i>
+                            <span>Teléfono: 47237322</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock mr-3 text-primary"></i>
+                            <span>Horario: L-J 8:30-11:30</span>
+                        </li>
+                    </ul>
+                </div> -->
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-200 dark:border-dark-700 mt-12 pt-8 text-center">
+                <p>OVAL | Organismo verificador de antecedentes laborales &copy; 2020</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.6.2/countUp.umd.js"></script>
+    <script src="../script.js"></script>
+
+</body>
+
+</html>
